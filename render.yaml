@@ -1,21 +1,17 @@
 services:
   - type: web
     name: do-it-web
-    runtime: python
+    runtime: node
     plan: 0.5c-512mb
-    buildCommand: pip install -r requirements.txt && python -m compileall -q server.py postgres_compat.py finance
-    startCommand: python server.py
+    buildCommand: npm install
+    startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      - key: PYTHON_VERSION
-        value: 3.12.8
+      - key: NODE_VERSION
+        value: "22"
       - key: DOIT_HOST
         value: 0.0.0.0
-      - key: DATABASE_URL
-        sync: false
       - key: DOIT_SECURE_COOKIE
-        value: "1"
-      - key: PYTHONUNBUFFERED
         value: "1"
       - key: DOIT_ADMIN_EMAIL
         sync: false
